@@ -9,13 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#080808",
-        "bg-2": "#0f0e0d",
+        bg: "#0a0a0a",
+        "bg-2": "#121110",
         ink: "#f5f1e8",
         "ink-2": "#d4cebd",
         "ink-3": "#8a8478",
         "ink-4": "#4a463e",
         accent: "#ff5722",
+        pink: "#ff2d87",
+        lime: "#d8ff3e",
+        violet: "#6e2fff",
+        sky: "#5cd2ff",
+        cream: "#f5f1e8",
       },
       fontFamily: {
         fraunces: ["var(--font-fraunces)", "serif"],
