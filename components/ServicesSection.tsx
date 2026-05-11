@@ -1,139 +1,142 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 
 const services = [
   {
     num: "01",
     name: "Full Stack Web Apps",
-    desc: "End-to-end — concept, design, deployment.",
+    desc: "End-to-end. Concept, design, dev, deploy.",
     tag: "Development",
+    bg: "#ff5722",
+    fg: "#0a0a0a",
+    span: "md:col-span-2",
   },
   {
     num: "02",
     name: "AI Chatbots",
-    desc: "Intelligent conversational interfaces for your product.",
+    desc: "Smart conversational interfaces for your product.",
     tag: "AI",
+    bg: "#d8ff3e",
+    fg: "#0a0a0a",
+    span: "md:col-span-1",
   },
   {
     num: "03",
     name: "AI Voice Agents",
-    desc: "Automated voice flows that handle customer calls 24/7.",
+    desc: "Automated voice flows handling calls 24/7.",
     tag: "AI",
+    bg: "#6e2fff",
+    fg: "#f5f1e8",
+    span: "md:col-span-1",
   },
   {
     num: "04",
     name: "E-commerce Stores",
     desc: "High-converting storefronts built to scale.",
     tag: "Commerce",
+    bg: "#ff2d87",
+    fg: "#f5f1e8",
+    span: "md:col-span-1",
   },
   {
     num: "05",
     name: "Landing Pages",
-    desc: "Conversion-focused pages that leave an impression.",
+    desc: "Conversion-focused pages that leave a dent.",
     tag: "Design",
+    bg: "#f5f1e8",
+    fg: "#0a0a0a",
+    span: "md:col-span-1",
   },
 ];
 
 export default function ServicesSection() {
-  const [hovered, setHovered] = useState<number | null>(null);
-
   return (
-    <section id="services" className="max-w-[1400px] mx-auto px-6 md:px-12 py-28 md:py-44">
+    <section
+      id="services"
+      className="relative bg-[#0a0a0a] border-b-2 border-[#ff2d87]/20"
+    >
+      {/* gradient mesh band on top */}
+      <div className="gradient-mesh h-3 w-full" />
 
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6 }}
-        className="font-dm-mono text-[10px] uppercase tracking-[0.2em] text-[#4a463e] mb-4"
-      >
-        — Services
-      </motion.p>
-      <div className="overflow-hidden mb-14 md:mb-20">
-        <motion.h2
-          initial={{ y: "100%" }}
-          whileInView={{ y: "0%" }}
+      <div className="relative max-w-[1480px] mx-auto px-6 md:px-12 py-24 md:py-36">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-          className="font-fraunces font-light text-[#f5f1e8] leading-[1.0] tracking-[-0.025em]"
-          style={{ fontSize: "clamp(2.4rem, 5.5vw, 5.5rem)" }}
+          transition={{ duration: 0.6 }}
+          className="flex items-center gap-3 mb-6"
         >
-          What I <span className="italic text-[#8a8478]">build.</span>
-        </motion.h2>
-      </div>
+          <span className="font-dm-mono text-[11px] uppercase tracking-[0.22em] text-[#ff2d87] font-bold">
+            03 / Services
+          </span>
+          <span className="w-20 h-[2px] bg-[#ff2d87]" />
+        </motion.div>
 
-      <div className="border-t border-[rgba(245,241,232,0.07)]">
-        {services.map((service, i) => (
-          <motion.div
-            key={service.num}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.5, delay: 0.07 * i, ease: [0.76, 0, 0.24, 1] }}
+        <div className="overflow-hidden mb-14 md:mb-20">
+          <motion.h2
+            initial={{ y: "100%" }}
+            whileInView={{ y: "0%" }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            className="font-fraunces leading-[0.9] tracking-[-0.03em] text-[#f5f1e8]"
+            style={{ fontSize: "clamp(2.8rem, 7vw, 7rem)" }}
           >
-            <a
-              href={`mailto:asapdotdrop@gmail.com?subject=[${service.name}] Inquiry`}
-              className="group relative block border-b border-[rgba(245,241,232,0.07)] overflow-hidden"
-              onMouseEnter={() => setHovered(i)}
-              onMouseLeave={() => setHovered(null)}
+            <span className="font-bold">What I</span>{" "}
+            <span className="italic font-light text-[#ff2d87]">build.</span>
+          </motion.h2>
+        </div>
+
+        {/* Sticker card grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          {services.map((s, i) => (
+            <motion.a
+              key={s.num}
+              href={`mailto:asapdotdrop@gmail.com?subject=[${s.name}] Inquiry`}
+              initial={{ opacity: 0, y: 40, rotate: i % 2 === 0 ? -2 : 2 }}
+              whileInView={{ opacity: 1, y: 0, rotate: i % 2 === 0 ? -1.2 : 1.2 }}
+              whileHover={{ rotate: 0, scale: 1.025, y: -4 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.6, delay: 0.08 * i, ease: [0.34, 1.56, 0.64, 1] }}
+              className={`group sticker rounded-2xl p-7 md:p-9 relative overflow-hidden block cursor-pointer ${s.span}`}
+              style={{ background: s.bg, color: s.fg, minHeight: "260px" }}
               data-hover="Inquire"
             >
-              {/* BG fill */}
-              <motion.div
-                className="absolute inset-0 bg-[#0f0e0d]"
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: hovered === i ? 1 : 0 }}
-                transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-                style={{ transformOrigin: "bottom" }}
-              />
+              {/* Number */}
+              <span className="font-dm-mono text-[11px] uppercase tracking-[0.2em] font-bold opacity-70">
+                /{s.num}
+              </span>
 
-              <div
-                className="relative flex items-center justify-between py-7 md:py-9 transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)]"
-                style={{ paddingLeft: hovered === i ? "1.5rem" : "0" }}
+              {/* Title */}
+              <h3
+                className="font-fraunces font-bold leading-[0.95] tracking-[-0.025em] mt-6"
+                style={{ fontSize: "clamp(1.6rem, 2.7vw, 2.4rem)" }}
               >
-                {/* Left: num + name */}
-                <div className="flex items-center gap-6 md:gap-10 flex-1 min-w-0">
-                  <span className="font-dm-mono text-[10px] tracking-[0.18em] text-[#4a463e] shrink-0">
-                    /{service.num}
-                  </span>
-                  <span
-                    className="font-fraunces font-light text-[#f5f1e8] truncate leading-none tracking-[-0.02em]"
-                    style={{ fontSize: "clamp(1.15rem, 2.4vw, 2.2rem)" }}
-                  >
-                    {service.name}
-                  </span>
-                </div>
+                {s.name}
+              </h3>
 
-                {/* Right: tag + desc + arrow */}
-                <div className="flex items-center gap-6 md:gap-10 shrink-0 ml-4">
-                  <span
-                    className="hidden lg:block font-dm-mono text-[9px] uppercase tracking-[0.16em] border border-[rgba(245,241,232,0.15)] rounded-full px-3 py-1 transition-all duration-300"
-                    style={{
-                      color: hovered === i ? "#ff5722" : "#4a463e",
-                      borderColor: hovered === i ? "rgba(255,87,34,0.3)" : "rgba(245,241,232,0.1)",
-                    }}
-                  >
-                    {service.tag}
-                  </span>
-                  <span className="hidden md:block font-outfit font-light text-[13px] text-[#4a463e] max-w-[240px] text-right leading-relaxed">
-                    {service.desc}
-                  </span>
-                  <span
-                    className="text-base transition-all duration-300 font-fraunces"
-                    style={{
-                      transform: hovered === i ? "rotate(-45deg)" : "rotate(0deg)",
-                      color: hovered === i ? "#ff5722" : "#4a463e",
-                    }}
-                  >
-                    ↗
-                  </span>
-                </div>
+              {/* Desc + bottom row */}
+              <div className="absolute left-7 right-7 bottom-7 md:left-9 md:right-9 md:bottom-9 flex items-end justify-between gap-4">
+                <p className="font-outfit text-[13px] md:text-[14px] leading-[1.5] max-w-[260px] opacity-85">
+                  {s.desc}
+                </p>
+                <span
+                  className="text-3xl font-bold shrink-0 transition-transform duration-300 group-hover:rotate-[-45deg] group-hover:scale-125"
+                >
+                  ↗
+                </span>
               </div>
-            </a>
-          </motion.div>
-        ))}
+
+              {/* tag pill */}
+              <span
+                className="absolute top-7 right-7 md:top-9 md:right-9 font-dm-mono text-[10px] uppercase tracking-[0.18em] border-2 rounded-full px-3 py-1 font-bold"
+                style={{ borderColor: s.fg, color: s.fg }}
+              >
+                {s.tag}
+              </span>
+            </motion.a>
+          ))}
+        </div>
       </div>
     </section>
   );

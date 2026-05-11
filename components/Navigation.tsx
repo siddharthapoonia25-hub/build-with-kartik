@@ -53,19 +53,19 @@ export default function Navigation() {
         transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
         className={`fixed top-0 left-0 right-0 z-[999] transition-all duration-500 ${
           scrolled
-            ? "py-3 bg-[rgba(8,8,8,0.88)] backdrop-blur-md border-b border-[rgba(245,241,232,0.06)]"
+            ? "py-3 bg-[rgba(10,10,10,0.85)] backdrop-blur-md border-b border-[rgba(216,255,62,0.18)]"
             : "py-6 bg-transparent"
         }`}
       >
-        <nav className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
+        <nav className="max-w-[1480px] mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Logo */}
           <Link
             href="/"
             className="font-fraunces text-[#f5f1e8] text-base md:text-lg flex items-center gap-1.5 group"
             data-hover="Home"
           >
-            <span className="font-normal">Build</span>
-            <span className="italic font-light text-[#d4cebd] group-hover:text-[#f5f1e8] transition-colors duration-300">
+            <span className="font-bold">Build</span>
+            <span className="italic font-light text-[#d8ff3e] group-hover:text-[#f5f1e8] transition-colors duration-300">
               with Kartik
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#ff5722] inline-block glow-pulse ml-1 shrink-0" />
@@ -77,7 +77,7 @@ export default function Navigation() {
               <li key={link.label}>
                 <button
                   onClick={() => handleNavClick(link.href)}
-                  className="font-dm-mono text-[10px] uppercase tracking-[0.15em] text-[#8a8478] hover:text-[#f5f1e8] transition-colors duration-300 nav-underline"
+                  className="font-dm-mono text-[11px] uppercase tracking-[0.18em] text-[#d4cebd] hover:text-[#d8ff3e] transition-colors duration-300 nav-underline font-bold"
                 >
                   {link.label}
                 </button>
@@ -87,9 +87,9 @@ export default function Navigation() {
 
           {/* Right side */}
           <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-              <span className="font-dm-mono text-[10px] uppercase tracking-[0.15em] text-[#8a8478]">
+            <div className="hidden md:flex items-center gap-2 bg-[#d8ff3e] text-[#0a0a0a] rounded-full px-3 py-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0a0a0a] tick-pulse" />
+              <span className="font-dm-mono text-[10px] uppercase tracking-[0.16em] font-bold">
                 Available
               </span>
             </div>

@@ -8,7 +8,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
-  weight: ["200", "300", "400"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -23,7 +23,7 @@ const dmMono = DM_Mono({
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -41,7 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${fraunces.variable} ${dmMono.variable} ${outfit.variable} antialiased bg-[#080808] text-[#f5f1e8]`}
+        className={`${fraunces.variable} ${dmMono.variable} ${outfit.variable} antialiased bg-[#0a0a0a] text-[#f5f1e8]`}
       >
         <div className="grain" aria-hidden="true" />
         <div className="vignette" aria-hidden="true" />

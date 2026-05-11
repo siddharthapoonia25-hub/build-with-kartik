@@ -3,17 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --bg: #080808;
-  --bg-2: #0f0e0d;
+  --bg: #0a0a0a;
+  --bg-2: #121110;
   --ink: #f5f1e8;
   --ink-2: #d4cebd;
   --ink-3: #8a8478;
   --ink-4: #4a463e;
-  --line: rgba(245, 241, 232, 0.08);
+  --line: rgba(245, 241, 232, 0.1);
   --accent: #ff5722;
+  --pink: #ff2d87;
+  --lime: #d8ff3e;
+  --violet: #6e2fff;
+  --sky: #5cd2ff;
+  --cream: #f5f1e8;
 }
 
-/* ── Reset ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
@@ -28,26 +32,25 @@ body {
   color: var(--ink);
   font-family: var(--font-outfit), sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: hidden;
   cursor: none;
 }
 
 @media (max-width: 768px) { body { cursor: auto; } }
 
-::selection { background-color: var(--accent); color: var(--bg); }
+::selection { background-color: var(--lime); color: var(--bg); }
 
-/* ── Typography base ── */
+/* ── Typography ── */
 h1, h2, h3 {
   font-family: var(--font-fraunces), serif;
   font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
 }
 
 p { font-family: var(--font-outfit), sans-serif; }
 
-/* ── Eyebrow label ── */
 .label {
   font-family: var(--font-dm-mono), monospace;
   font-size: 10px;
@@ -56,13 +59,13 @@ p { font-family: var(--font-outfit), sans-serif; }
   color: var(--ink-4);
 }
 
-/* ── Grain overlay ── */
+/* ── Grain — slightly stronger ── */
 .grain {
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.05;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-repeat: repeat;
@@ -83,62 +86,109 @@ p { font-family: var(--font-outfit), sans-serif; }
   90%{ transform:translate(-2%,4%) }
 }
 
-/* ── Vignette — lighter, just edges ── */
-.vignette {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.45) 100%);
-}
+/* Vignette — much lighter now since sections will be color-filled */
+.vignette { display: none; }
 
-/* ── Marquee ── */
+/* ── Marquees ── */
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
-.marquee-track { animation: marquee 30s linear infinite; }
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.marquee-track         { animation: marquee 22s linear infinite; }
+.marquee-track-fast    { animation: marquee 14s linear infinite; }
+.marquee-track-reverse { animation: marquee-reverse 26s linear infinite; }
 
-/* ── Spinning rings ── */
+/* ── Rotations ── */
 @keyframes spin-slow         { to { transform: rotate(360deg);  } }
 @keyframes spin-slow-reverse { to { transform: rotate(-360deg); } }
+@keyframes spin-medium       { to { transform: rotate(360deg);  } }
 .ring-spin         { animation: spin-slow 12s linear infinite; }
 .ring-spin-reverse { animation: spin-slow-reverse 18s linear infinite; }
+.badge-spin        { animation: spin-medium 14s linear infinite; }
+.badge-spin-fast   { animation: spin-medium 8s linear infinite; }
 
-/* ── Float (Lottie) ── */
+/* ── Float ── */
 @keyframes float {
   0%,100% { transform: translateY(0px); }
-  50%     { transform: translateY(-10px); }
+  50%     { transform: translateY(-14px); }
 }
 .float-anim { animation: float 5s ease-in-out infinite; }
 
-/* ── Scroll indicator drip ── */
+@keyframes float-tilt {
+  0%,100% { transform: translateY(0px) rotate(-4deg); }
+  50%     { transform: translateY(-12px) rotate(4deg); }
+}
+.float-tilt { animation: float-tilt 6s ease-in-out infinite; }
+
+/* ── Scroll drip ── */
 @keyframes drip {
   0%   { top: -100%; }
   100% { top: 100%;  }
 }
 .scroll-drip { animation: drip 1.8s ease-in-out infinite; }
 
-/* ── Glow pulse on orange dot ── */
+/* ── Glow pulse ── */
 @keyframes glow-pulse {
-  0%,100% { box-shadow: 0 0 0 0 rgba(255,87,34,0.5); }
-  50%     { box-shadow: 0 0 0 5px rgba(255,87,34,0); }
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,87,34,0.55); }
+  50%     { box-shadow: 0 0 0 7px rgba(255,87,34,0); }
 }
 .glow-pulse { animation: glow-pulse 2.2s ease-in-out infinite; }
 
+/* ── Gradient shift mesh ── */
+@keyframes gradient-shift {
+  0%,100% { background-position: 0% 50%; }
+  50%     { background-position: 100% 50%; }
+}
+.gradient-mesh {
+  background: linear-gradient(120deg, #ff5722 0%, #ff2d87 30%, #6e2fff 65%, #5cd2ff 100%);
+  background-size: 300% 300%;
+  animation: gradient-shift 14s ease infinite;
+}
+
+.gradient-mesh-2 {
+  background: linear-gradient(135deg, #d8ff3e 0%, #ff5722 50%, #ff2d87 100%);
+  background-size: 280% 280%;
+  animation: gradient-shift 18s ease infinite;
+}
+
+/* ── Sticker / blob blob blob ── */
+@keyframes wiggle {
+  0%,100% { transform: rotate(-6deg); }
+  50%     { transform: rotate(6deg); }
+}
+.wiggle { animation: wiggle 4s ease-in-out infinite; }
+
+@keyframes blob {
+  0%,100% { border-radius: 42% 58% 47% 53% / 53% 44% 56% 47%; }
+  33%     { border-radius: 58% 42% 64% 36% / 41% 67% 33% 59%; }
+  66%     { border-radius: 37% 63% 33% 67% / 68% 41% 59% 32%; }
+}
+.blob-anim { animation: blob 12s ease-in-out infinite; }
+
+/* ── Ticker pulse ── */
+@keyframes tick {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.5); }
+}
+.tick-pulse { animation: tick 1.4s ease-in-out infinite; }
+
 /* ── Scrollbar ── */
-::-webkit-scrollbar       { width: 2px; }
+::-webkit-scrollbar       { width: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--ink-4); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
 
 /* ── Nav underline hover ── */
 .nav-underline { position: relative; }
 .nav-underline::after {
   content: '';
   position: absolute;
-  bottom: -3px; left: 0;
-  width: 0; height: 1px;
-  background: var(--accent);
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--lime);
   transition: width 0.35s cubic-bezier(0.76,0,0.24,1);
 }
 .nav-underline:hover::after { width: 100%; }
@@ -147,8 +197,8 @@ p { font-family: var(--font-outfit), sans-serif; }
 #scroll-progress {
   position: fixed;
   top: 0; left: 0;
-  height: 1px;
-  background: var(--accent);
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--pink), var(--lime));
   z-index: 10000;
   will-change: width;
 }
@@ -156,7 +206,20 @@ p { font-family: var(--font-outfit), sans-serif; }
 /* ── Section divider ── */
 .sep { border-color: var(--line); }
 
-/* ── Row hover background ── */
+/* ── Marquee bands ── */
+.band-lime  { background: var(--lime);   color: var(--bg); }
+.band-pink  { background: var(--pink);   color: var(--cream); }
+.band-cream { background: var(--cream);  color: var(--bg); }
+.band-violet{ background: var(--violet); color: var(--cream); }
+.band-orange{ background: var(--accent); color: var(--bg); }
+
+/* Text outline */
+.text-outline {
+  -webkit-text-stroke: 1.5px currentColor;
+  color: transparent;
+}
+
+/* Bold hover row */
 .row-hover-bg {
   position: absolute;
   inset: 0;
@@ -166,3 +229,36 @@ p { font-family: var(--font-outfit), sans-serif; }
   transition: transform 0.4s cubic-bezier(0.76,0,0.24,1);
 }
 .group:hover .row-hover-bg { transform: scaleY(1); }
+
+/* Dotted grid bg */
+.dot-grid {
+  background-image: radial-gradient(rgba(245,241,232,0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Diagonal stripes */
+.stripes-dark {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(0,0,0,0.15) 0,
+    rgba(0,0,0,0.15) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+.stripes-light {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.12) 0,
+    rgba(255,255,255,0.12) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+
+/* Soft sticker shadow */
+.sticker {
+  box-shadow:
+    0 2px 0 rgba(0,0,0,0.25),
+    0 10px 30px rgba(0,0,0,0.35);
+}
